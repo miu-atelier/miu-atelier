@@ -76,6 +76,12 @@
   .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
   .links a{background:#fff;border:1px solid var(--pink);color:var(--pink-deep);text-decoration:none;padding:10px 30px;border-radius:999px;font-size:.9rem;font-weight:600;letter-spacing:.1em;}
 
+  /* Fortune */
+  .fortune-box{text-align:center;border:1px solid var(--line);background:var(--pink-soft);border-radius:4px;padding:28px 20px;}
+  .fortune-box img{width:min(56vw,200px);aspect-ratio:3/4;object-fit:cover;border-radius:2px;box-shadow:0 12px 28px rgba(46,42,44,.12);margin-bottom:16px;}
+  .fortune-result{font-size:1.6rem;letter-spacing:.3em;padding-left:.3em;color:var(--pink-deep);margin-bottom:8px;}
+  .fortune-msg{font-size:.95rem;color:#57504f;margin-bottom:6px;}
+  .fortune-item{font-size:.82rem;color:var(--muted);letter-spacing:.1em;margin-bottom:16px;}
   .privacy p{font-size:.78rem;color:var(--muted);line-height:1.8;}
   footer{text-align:center;padding:64px 20px 48px;font-size:.75rem;letter-spacing:.25em;color:var(--muted);}
   footer .fbrand{color:var(--gold);display:block;margin-bottom:8px;font-size:.8rem;}
@@ -85,10 +91,10 @@
 
 <header class="hero">
   <div class="brand">Miu&nbsp;Atelier</div>
-  <img src="assets/hero.jpg" alt="白瀬みう 代表写真">
+  <img id="heroImg" src="assets/hero.jpg" alt="白瀬みう 代表写真">
   <h1 class="serif">白瀬みう</h1>
   <div class="rule"></div>
-  <p class="tag serif">日常の、少し特別な瞬間。</p>
+  <p class="tag serif" id="heroGreeting">日常の、少し特別な瞬間。</p>
   <p class="ai-note">※白瀬みうはAIで生成されたバーチャルモデルです</p>
 </header>
 
@@ -106,6 +112,27 @@
 <section>
   <div class="sec-head">
     <span class="no">02</span>
+    <h2 class="serif">今日のみう</h2>
+    <span class="en">Today's Fortune</span>
+  </div>
+  <p class="lead">1日1回、今日の運勢を占えます。結果はその日ずっと同じです。</p>
+  <div class="fortune-box">
+    <div id="fortuneBefore">
+      <button class="btn" id="fortuneBtn" type="button">今日の運勢を見る</button>
+    </div>
+    <div id="fortuneAfter" style="display:none;">
+      <img id="fortuneImg" src="assets/gallery1.webp" alt="今日のみう">
+      <div class="fortune-result serif" id="fortuneRank"></div>
+      <p class="fortune-msg" id="fortuneMsg"></p>
+      <p class="fortune-item" id="fortuneItem"></p>
+      <a class="btn ghost" id="fortuneShare" href="#" target="_blank" rel="noopener">結果をXでシェア</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="no">03</span>
     <h2 class="serif">Photo Book</h2>
     <span class="en">Photo Books</span>
   </div>
@@ -155,7 +182,7 @@
 
 <section>
   <div class="sec-head">
-    <span class="no">03</span>
+    <span class="no">04</span>
     <h2 class="serif">Gallery</h2>
     <span class="en">Selected Works</span>
   </div>
@@ -168,7 +195,7 @@
 
 <section>
   <div class="sec-head">
-    <span class="no">04</span>
+    <span class="no">05</span>
     <h2 class="serif">For Creators</h2>
     <span class="en">How I Create</span>
   </div>
@@ -195,7 +222,7 @@
 
 <section>
   <div class="sec-head">
-    <span class="no">05</span>
+    <span class="no">06</span>
     <h2 class="serif">Shop</h2>
     <span class="en">Discord</span>
   </div>
@@ -208,7 +235,7 @@
 
 <section>
   <div class="sec-head">
-    <span class="no">06</span>
+    <span class="no">07</span>
     <h2 class="serif">Links</h2>
     <span class="en">Follow Me</span>
   </div>
@@ -220,7 +247,7 @@
 
 <section class="privacy">
   <div class="sec-head">
-    <span class="no">07</span>
+    <span class="no">08</span>
     <h2 class="serif">Privacy</h2>
     <span class="en">Privacy Policy</span>
   </div>
@@ -231,6 +258,62 @@
   <span class="fbrand">MIU ATELIER</span>
   © Miu Atelier — 白瀬みう
 </footer>
+
+<script>
+(function(){
+  // 時間帯で変わるトップ
+  var h = new Date().getHours();
+  var heroImg = document.getElementById('heroImg');
+  var greeting = document.getElementById('heroGreeting');
+  var slot;
+  if (h >= 5 && h < 11) slot = {img:'assets/gallery3.webp', msg:'おはよう。今日もいい日にしようね。'};
+  else if (h >= 11 && h < 17) slot = {img:'assets/hero.jpg', msg:'こんにちは。少し休憩していってね。'};
+  else if (h >= 17 && h < 22) slot = {img:'assets/gallery1.webp', msg:'おつかれさま。今日も頑張ったね。'};
+  else slot = {img:'assets/gallery2.webp', msg:'おやすみ前は、わたしだけ見てて。'};
+  if (heroImg) heroImg.src = slot.img;
+  if (greeting) greeting.textContent = slot.msg;
+
+  // 今日のみう占い（日付シードで1日固定）
+  var ranks = ['大吉','大吉','中吉','中吉','吉','吉','小吉','末吉'];
+  var msgs = [
+    '今日は思い切った一歩が正解。わたしが応援してるよ。',
+    '小さなラッキーが重なる日。笑顔を忘れずにね。',
+    '頑張りすぎなくて大丈夫。休むのも大事だよ。',
+    '気になっていたことに手をつけると進む日。',
+    '誰かの一言がヒントになる日。耳をすませてみて。',
+    '好きなものを食べると運気が上がる日。',
+    '身の回りを整えると気持ちも整う日。',
+    '今日は早めに寝るのが一番の開運だよ。'
+  ];
+  var items = ['ピンクの小物','温かい飲み物','お気に入りの曲','白いハンカチ','甘いお菓子','深呼吸3回','鏡の前で笑顔','早めのお風呂'];
+  var photos = ['assets/gallery1.webp','assets/gallery2.webp','assets/gallery3.webp','assets/hero.jpg'];
+  var now = new Date();
+  var key = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+  function pick(arr){ var x = Math.sin(key*9973) * 10000; var r = x - Math.floor(x); return arr[Math.floor(r*arr.length)]; }
+  function pick2(arr, salt){ var x = Math.sin((key+salt)*7919) * 10000; var r = x - Math.floor(x); return arr[Math.floor(r*arr.length)]; }
+  var result = { rank: pick(ranks), msg: pick2(msgs, 1), item: pick2(items, 2), img: pick2(photos, 3) };
+  var storeKey = 'miuFortune_' + key;
+  function show(res){
+    document.getElementById('fortuneBefore').style.display = 'none';
+    var after = document.getElementById('fortuneAfter');
+    after.style.display = 'block';
+    document.getElementById('fortuneImg').src = res.img;
+    document.getElementById('fortuneRank').textContent = res.rank;
+    document.getElementById('fortuneMsg').textContent = res.msg;
+    document.getElementById('fortuneItem').textContent = 'ラッキーアイテム：' + res.item;
+    var text = '今日のみう占いは「' + res.rank + '」でした🤍 ' + res.msg + ' #白瀬みう #今日のみう占い';
+    document.getElementById('fortuneShare').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://miu-atelier.github.io/miu-atelier/');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(storeKey); } catch(e){}
+  if (saved) { try { show(JSON.parse(saved)); } catch(e){} }
+  var btn = document.getElementById('fortuneBtn');
+  if (btn) btn.addEventListener('click', function(){
+    try { localStorage.setItem(storeKey, JSON.stringify(result)); } catch(e){}
+    show(result);
+  });
+})();
+</script>
 
 </body>
 </html>
