@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fdf1f4">
+<meta name="theme-color" content="#fffdfb">
 <title>Miu Atelier | 白瀬みう 公式サイト</title>
-<meta name="description" content="AIバーチャルモデル・白瀬みうの公式サイト。写真集（Photo Book）、ダンス動画、クリエイター向け「作り方」記事への入口をまとめています。">
+<meta name="description" content="AIバーチャルモデル・白瀬みうの公式サイト。写真集（Photo Book）と、クリエイター向け「作り方」記事への入口をまとめています。">
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VT0SB9G45P"></script>
 <script>
@@ -16,125 +16,192 @@
 </script>
 <style>
   :root{
-    --pink:#e8a0b4; --pink-soft:#fdf1f4; --cream:#fffaf5; --ink:#3a3236; --muted:#8a7d82;
+    --bg:#fffdfb; --ink:#2e2a2c; --muted:#97908d; --line:#e9e0da;
+    --gold:#c2a164; --pink:#e297ae; --pink-deep:#cf7d97; --pink-soft:#fdf3f6;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;-webkit-font-smoothing:antialiased;}
+  .serif{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;}
   a{color:inherit;}
-  .hero{text-align:center;padding:48px 20px 32px;background:linear-gradient(180deg,var(--pink-soft),var(--cream));}
-  .hero img{width:min(78vw,340px);aspect-ratio:3/4;object-fit:cover;border-radius:20px;box-shadow:0 12px 32px rgba(232,160,180,.35);}
-  .hero h1{font-size:2rem;letter-spacing:.12em;margin-top:24px;font-weight:600;}
-  .hero .name{color:var(--pink);font-size:.95rem;letter-spacing:.3em;margin-top:4px;}
-  .hero .tag{margin-top:14px;font-size:1.05rem;}
-  .hero .ai-note{margin-top:10px;font-size:.78rem;color:var(--muted);}
-  section{max-width:680px;margin:0 auto;padding:36px 20px 8px;}
-  h2{font-size:1.25rem;letter-spacing:.15em;text-align:center;margin-bottom:6px;}
-  h2::after{content:"";display:block;width:44px;height:3px;background:var(--pink);border-radius:2px;margin:10px auto 18px;}
-  .lead{text-align:center;font-size:.95rem;margin-bottom:18px;}
-  .card{background:#fff;border:1px solid #f3dde3;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.04);}
-  .card h3{font-size:1.05rem;margin-bottom:4px;}
-  .card p{font-size:.9rem;color:#5c5156;}
-  .price{font-weight:700;color:#c96f8a;margin-top:6px;font-size:.95rem;}
-  .btn{display:inline-block;margin-top:12px;background:var(--pink);color:#fff;text-decoration:none;padding:9px 22px;border-radius:999px;font-size:.9rem;font-weight:600;}
-  .btn.sub{background:#fff;color:#c96f8a;border:1.5px solid var(--pink);}
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-  .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;}
-  .movie-thumb{width:100%;border-radius:16px;display:block;}
-  .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
-  .links a{background:#fff;border:1.5px solid var(--pink);color:#c96f8a;text-decoration:none;padding:9px 20px;border-radius:999px;font-size:.9rem;font-weight:600;}
-  .about p{font-size:.95rem;text-align:center;}
-  .privacy p{font-size:.8rem;color:var(--muted);}
-  footer{text-align:center;padding:36px 20px 44px;font-size:.8rem;color:var(--muted);}
+
+  /* Hero */
+  .hero{text-align:center;padding:64px 24px 56px;}
+  .hero .brand{font-size:.78rem;letter-spacing:.55em;color:var(--gold);text-transform:uppercase;margin-bottom:26px;}
+  .hero img{width:min(80vw,330px);aspect-ratio:3/4;object-fit:cover;border-radius:2px;box-shadow:0 24px 48px rgba(46,42,44,.14);}
+  .hero h1{font-size:2.5rem;font-weight:500;letter-spacing:.28em;margin-top:36px;padding-left:.28em;}
+  .hero .rule{width:56px;height:1px;background:var(--gold);margin:22px auto;}
+  .hero .tag{font-size:1rem;letter-spacing:.12em;color:#57504f;}
+  .hero .ai-note{margin-top:16px;font-size:.72rem;letter-spacing:.08em;color:var(--muted);}
+
+  /* Sections */
+  section{max-width:700px;margin:0 auto;padding:54px 24px 10px;}
+  .sec-head{text-align:center;margin-bottom:30px;}
+  .sec-head .no{font-size:.72rem;letter-spacing:.45em;color:var(--pink-deep);display:block;margin-bottom:8px;}
+  .sec-head h2{font-size:1.45rem;font-weight:500;letter-spacing:.22em;padding-left:.22em;}
+  .sec-head .en{font-size:.7rem;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;display:block;margin-top:6px;}
+  .lead{text-align:center;font-size:.93rem;color:#57504f;margin-bottom:24px;}
+
+  /* About */
+  .about p{text-align:center;font-size:.97rem;}
+
+  /* Cards */
+  .card{border-top:1px solid var(--line);padding:26px 4px 24px;display:block;}
+  .card:last-of-type{border-bottom:1px solid var(--line);}
+  .card .vol{font-size:.7rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;}
+  .card h3{font-size:1.12rem;font-weight:600;margin:6px 0 6px;letter-spacing:.04em;}
+  .card p{font-size:.9rem;color:#57504f;}
+  .card .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:10px;}
+  .price{font-size:1rem;letter-spacing:.05em;}
+  .price small{font-size:.72rem;color:var(--muted);}
+  .btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;padding:10px 28px;border-radius:999px;font-size:.88rem;font-weight:600;letter-spacing:.08em;box-shadow:0 8px 20px rgba(226,151,174,.35);}
+  .btn.ghost{background:#fff;color:var(--pink-deep);border:1px solid var(--pink);box-shadow:none;}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .gallery figure{margin:0;}
+  .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;display:block;}
+  .gallery figcaption{text-align:center;font-size:.72rem;color:var(--muted);letter-spacing:.15em;margin-top:8px;}
+
+  /* Links */
+  .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .links a{background:#fff;border:1px solid var(--pink);color:var(--pink-deep);text-decoration:none;padding:10px 30px;border-radius:999px;font-size:.9rem;font-weight:600;letter-spacing:.1em;}
+
+  .privacy p{font-size:.78rem;color:var(--muted);line-height:1.8;}
+  footer{text-align:center;padding:64px 20px 48px;font-size:.75rem;letter-spacing:.25em;color:var(--muted);}
+  footer .fbrand{color:var(--gold);display:block;margin-bottom:8px;font-size:.8rem;}
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <div class="brand">Miu&nbsp;Atelier</div>
   <img src="assets/hero.jpg" alt="白瀬みう 代表写真">
-  <h1>Miu Atelier</h1>
-  <div class="name">白 瀬 み う</div>
-  <p class="tag">日常の、少し特別な瞬間。</p>
+  <h1 class="serif">白瀬みう</h1>
+  <div class="rule"></div>
+  <p class="tag serif">日常の、少し特別な瞬間。</p>
   <p class="ai-note">※白瀬みうはAIで生成されたバーチャルモデルです</p>
 </header>
 
 <section class="about">
-  <h2>About Miu</h2>
+  <div class="sec-head">
+    <span class="no">01</span>
+    <h2 class="serif">About</h2>
+    <span class="en">About Miu</span>
+  </div>
   <p>はじめまして、白瀬みうです。<br>
   何気ない日常や、ふとした瞬間を写真に残しています。<br>
-  写真集とダンス動画を中心に活動中です。よかったら、のぞいていってください。</p>
+  写真集を中心に活動中です。よかったら、のぞいていってください。</p>
 </section>
 
 <section>
-  <h2>Photo Book</h2>
+  <div class="sec-head">
+    <span class="no">02</span>
+    <h2 class="serif">Photo Book</h2>
+    <span class="en">Photo Books</span>
+  </div>
   <p class="lead">写真集はnoteで販売しています。</p>
 
   <div class="card">
+    <span class="vol">New</span>
     <h3>Vol.02</h3>
     <p>2冊目のAIフォトコレクション。いちばん新しい「みう」を詰め込みました。</p>
-    <div class="price">1,480円（税込）</div>
-    <a class="btn" href="https://note.com/miu_atelier/n/n5de203caf654">noteで見る</a>
+    <div class="row">
+      <span class="price serif">¥1,480 <small>税込</small></span>
+      <a class="btn" href="https://note.com/miu_atelier/n/n5de203caf654">noteで見る</a>
+    </div>
   </div>
 
   <div class="card">
-    <h3>Vol.01 — はじめまして、みうです。</h3>
+    <span class="vol">Vol.01</span>
+    <h3>はじめまして、みうです。</h3>
     <p>初めてのAIフォトコレクション。全20枚。室内・カフェ・海辺・リゾートなど、さまざまなシーンを収録しています。</p>
-    <div class="price">全20枚・500円（税込）</div>
-    <a class="btn" href="https://note.com/miu_atelier/n/nc492fd8929ab">noteで見る</a>
+    <div class="row">
+      <span class="price serif">¥500 <small>税込・全20枚</small></span>
+      <a class="btn" href="https://note.com/miu_atelier/n/nc492fd8929ab">noteで見る</a>
+    </div>
   </div>
 
   <div class="card">
-    <h3>ミニ写真集「おやすみ前の、わたしだけ」</h3>
+    <span class="vol">Mini</span>
+    <h3>おやすみ前の、わたしだけ</h3>
     <p>寝る前の、少しだけ素顔に近い時間。10枚の小さな写真集です。</p>
-    <div class="price">500円（税込）</div>
-    <a class="btn" href="https://note.com/miu_atelier/n/n6709729d9c8e">noteで見る</a>
+    <div class="row">
+      <span class="price serif">¥500 <small>税込</small></span>
+      <a class="btn" href="https://note.com/miu_atelier/n/n6709729d9c8e">noteで見る</a>
+    </div>
   </div>
 
   <div class="card">
+    <span class="vol">Series</span>
     <h3>みう図鑑 第1編「部屋着編」</h3>
     <p>衣装ごとにまとめた図鑑シリーズ。第1編は部屋着。お試し版100円からあります。</p>
-    <div class="price">お試し100円／通常版300円／完全版980円（税込）</div>
-    <a class="btn" href="https://note.com/miu_atelier">noteで見る</a>
+    <div class="row">
+      <span class="price serif">¥100〜 <small>税込・完全版 ¥980</small></span>
+      <a class="btn" href="https://note.com/miu_atelier">noteで見る</a>
+    </div>
   </div>
-  <p class="lead" style="font-size:.8rem;color:var(--muted);">※購入手続きはnoteで行います</p>
+  <p class="lead" style="font-size:.78rem;color:var(--muted);margin-top:14px;">※購入手続きはnoteで行います</p>
 </section>
 
 <section>
-  <h2>Gallery</h2>
+  <div class="sec-head">
+    <span class="no">03</span>
+    <h2 class="serif">Gallery</h2>
+    <span class="en">Selected Works</span>
+  </div>
   <div class="gallery">
-    <img src="assets/gallery1.webp" alt="白瀬みう ギャラリー1">
-    <img src="assets/gallery2.webp" alt="白瀬みう ギャラリー2">
-    <img src="assets/gallery3.webp" alt="白瀬みう ギャラリー3">
+    <figure><img src="assets/gallery1.webp" alt="白瀬みう ギャラリー1"><figcaption>ROOM</figcaption></figure>
+    <figure><img src="assets/gallery2.webp" alt="白瀬みう ギャラリー2"><figcaption>NIGHT</figcaption></figure>
+    <figure><img src="assets/gallery3.webp" alt="白瀬みう ギャラリー3"><figcaption>DAILY</figcaption></figure>
   </div>
 </section>
 
 <section>
-  <h2>For Creators</h2>
+  <div class="sec-head">
+    <span class="no">04</span>
+    <h2 class="serif">For Creators</h2>
+    <span class="en">How I Create</span>
+  </div>
   <p class="lead">AI美女の作り方を、わたしの実例でまとめています。</p>
   <div class="card">
+    <span class="vol">Guide 02</span>
     <h3>作り方②</h3>
     <p>顔の固定から投稿運用まで、実際に使っている手順の実践編です。</p>
-    <div class="price">2,980円（税込）</div>
-    <a class="btn" href="https://note.com/miu_atelier/n/nf8e44c566f67">noteで見る</a>
+    <div class="row">
+      <span class="price serif">¥2,980 <small>税込</small></span>
+      <a class="btn" href="https://note.com/miu_atelier/n/nf8e44c566f67">noteで見る</a>
+    </div>
   </div>
   <div class="card">
-    <h3>作り方①（無料）</h3>
+    <span class="vol">Guide 01</span>
+    <h3>作り方①</h3>
     <p>まずはここから。AI美女をはじめるための入口記事です。</p>
-    <div class="price">無料</div>
-    <a class="btn sub" href="https://note.com/miu_atelier/n/n68fa9a0d8f46">noteで読む</a>
+    <div class="row">
+      <span class="price serif">無料</span>
+      <a class="btn ghost" href="https://note.com/miu_atelier/n/n68fa9a0d8f46">noteで読む</a>
+    </div>
   </div>
 </section>
 
 <section>
-  <h2>Shop</h2>
-  <div class="card">
+  <div class="sec-head">
+    <span class="no">05</span>
+    <h2 class="serif">Shop</h2>
+    <span class="en">Discord</span>
+  </div>
+  <div class="card" style="text-align:center;">
     <h3>Discord「Miu Atelier」</h3>
     <p>動画作品などを販売しているDiscordサーバーです。入口はXのプロフィールからどうぞ。</p>
-    <a class="btn sub" href="https://x.com/miuatelierpcxf">Xを見る</a>
+    <div style="margin-top:14px;"><a class="btn ghost" href="https://x.com/miuatelierpcxf">Xを見る</a></div>
   </div>
 </section>
 
 <section>
-  <h2>Links</h2>
+  <div class="sec-head">
+    <span class="no">06</span>
+    <h2 class="serif">Links</h2>
+    <span class="en">Follow Me</span>
+  </div>
   <div class="links">
     <a href="https://x.com/miuatelierpcxf">X</a>
     <a href="https://note.com/miu_atelier">note</a>
@@ -142,11 +209,18 @@
 </section>
 
 <section class="privacy">
-  <h2>Privacy</h2>
+  <div class="sec-head">
+    <span class="no">07</span>
+    <h2 class="serif">Privacy</h2>
+    <span class="en">Privacy Policy</span>
+  </div>
   <p>当サイトでは、利用状況の把握とサイト改善のためにGoogle Analytics 4を使用しています。Google Analyticsでは、Cookie等を利用して、ページ閲覧やリンククリックなどの情報が収集される場合があります。これらの情報はGoogleのサービスを通じて処理されます。Googleによる情報の取り扱いについては、<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>をご確認ください。</p>
 </section>
 
-<footer>© Miu Atelier — 白瀬みう</footer>
+<footer>
+  <span class="fbrand">MIU ATELIER</span>
+  © Miu Atelier — 白瀬みう
+</footer>
 
 </body>
 </html>
