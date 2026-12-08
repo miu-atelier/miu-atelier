@@ -20,6 +20,10 @@
 <script>
   (function(){
     try{
+      if(new URLSearchParams(location.search).get('owner')==='1'){
+        localStorage.setItem('miu_owner','1');
+      }
+      if(localStorage.getItem('miu_owner')==='1'){ return; }
       if(!sessionStorage.getItem('miu_counted')){
         sessionStorage.setItem('miu_counted','1');
         fetch('https://abacus.jasoncameron.dev/hit/miu-atelier-site/visits').catch(function(){});
