@@ -16,13 +16,16 @@
 <meta name="twitter:title" content="Miu Atelier | 白瀬みう 公式サイト">
 <meta name="twitter:description" content="AIバーチャルモデル・白瀬みうの公式サイト。日常の、少し特別な瞬間。">
 <meta name="twitter:image" content="https://miu-atelier.github.io/miu-atelier/assets/hero.jpg">
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT0SB9G45P"></script>
+<!-- Visitor counter (Abacus) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VT0SB9G45P');
+  (function(){
+    try{
+      if(!sessionStorage.getItem('miu_counted')){
+        sessionStorage.setItem('miu_counted','1');
+        fetch('https://abacus.jasoncameron.dev/hit/miu-atelier-site/visits').catch(function(){});
+      }
+    }catch(e){}
+  })();
 </script>
 <style>
   :root{
@@ -303,7 +306,7 @@
     <h2 class="serif">Privacy</h2>
     <span class="en">Privacy Policy</span>
   </div>
-  <p>当サイトでは、利用状況の把握とサイト改善のためにGoogle Analytics 4を使用しています。Google Analyticsでは、Cookie等を利用して、ページ閲覧やリンククリックなどの情報が収集される場合があります。これらの情報はGoogleのサービスを通じて処理されます。Googleによる情報の取り扱いについては、<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>をご確認ください。</p>
+  <p>当サイトでは、訪問者数の把握のために、個人を特定しない形でアクセス数を数えるカウンターを使用しています。氏名や連絡先などの個人情報は収集していません。</p>
 </section>
 
 <footer>
