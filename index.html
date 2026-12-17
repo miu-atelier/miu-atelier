@@ -149,6 +149,7 @@
   .scratch-wrap canvas.done{opacity:0;pointer-events:none;}
   .scratch-note{text-align:center;font-size:.8rem;color:var(--muted);letter-spacing:.1em;margin-top:12px;}
   #scratchReset{display:none;margin:14px auto 0;}
+  #scratchSound{display:block;margin:10px auto 0;}
 </style>
 </head>
 <body>
@@ -410,6 +411,7 @@
   </div>
   <p class="scratch-note" id="scratchNote">こすると、下の写真が少しずつ見えてきます</p>
   <button class="btn ghost" id="scratchReset" type="button">もう一度こする</button>
+  <button class="btn ghost" id="scratchSound" type="button">音：オン</button>
 </section>
 
 <section>
@@ -813,6 +815,50 @@
     if(note) note.textContent = 'こすると、下の写真が少しずつ見えてきます';
   }
 
+
+  /* Scratch sound effects (WebAudio, generated in-page) */
+  var actx = null, soundOn = true, lastTick = 0;
+  var soundBtn = document.getElementById('scratchSound');
+  if(soundBtn) soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '音：オン' : '音：オフ';
+  });
+  function ensureAudio(){
+    if(!actx){
+      try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+    }
+    if(actx && actx.state === 'suspended') actx.resume();
+  }
+  function scratchTick(){
+    if(!actx || !soundOn) return;
+    var nowT = performance.now();
+    if(nowT - lastTick < 55) return;
+    lastTick = nowT;
+    var dur = 0.05;
+    var buffer = actx.createBuffer(1, actx.sampleRate * dur, actx.sampleRate);
+    var ch = buffer.getChannelData(0);
+    for(var i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+    var src = actx.createBufferSource(); src.buffer = buffer;
+    var bp = actx.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = 1400 + Math.random() * 1800; bp.Q.value = 0.9;
+    var g = actx.createGain(); g.gain.value = 0.12;
+    src.connect(bp); bp.connect(g); g.connect(actx.destination);
+    src.start();
+  }
+  function revealChime(){
+    if(!actx || !soundOn) return;
+    var notes = [1318.5, 1568.0, 2093.0];
+    notes.forEach(function(f, i){
+      var t = actx.currentTime + i * 0.09;
+      var o = actx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      var g = actx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.14, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t); o.stop(t + 0.55);
+    });
+  }
   var drawing = false, lastCheck = 0, revealed = false;
   function pos(e){
     var rect = cv.getBoundingClientRect();
@@ -825,6 +871,7 @@
     ctx.beginPath();
     ctx.arc(p.x, p.y, Math.max(22, w * 0.075), 0, Math.PI * 2);
     ctx.fill();
+    scratchTick();
     var nowT = Date.now();
     if(!revealed && nowT - lastCheck > 350){
       lastCheck = nowT;
@@ -845,10 +892,11 @@
         cv.classList.add('done');
         if(note) note.textContent = '今月の1枚、全部見えました';
         if(resetBtn) resetBtn.style.display = 'block';
+        revealChime();
       }
     }catch(e){}
   }
-  cv.addEventListener('pointerdown', function(e){ drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+  cv.addEventListener('pointerdown', function(e){ ensureAudio(); drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
   cv.addEventListener('pointermove', function(e){ if(drawing) scratch(e); });
   cv.addEventListener('pointerup', function(){ drawing = false; });
   cv.addEventListener('pointercancel', function(){ drawing = false; });
