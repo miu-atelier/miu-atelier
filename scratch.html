@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>スクラッチ写真 | Miu Atelier — 白瀬みう公式サイト</title>
+<meta name="description" content="白瀬みうの毎月1枚のスクラッチ写真。こすると、下の写真が少しずつ見えてきます。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2e2a2c; --muted:#8a7f83; --line:#e9e0dc;
+    --pink:#e297ae; --pink-deep:#c9718d; --gold:#c2a164;
+    --bg:#fffdfb; --soft:#faf3ef;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;font-size:15px;-webkit-font-smoothing:antialiased;overscroll-behavior:none;}
+  .serif{font-family:"Cormorant Garamond","Zen Kaku Gothic New",serif;}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,253,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .header-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:"Cormorant Garamond",serif;font-size:1.25rem;letter-spacing:.14em;}
+  .logo small{display:block;font-size:.58rem;letter-spacing:.34em;color:var(--muted);font-family:"Zen Kaku Gothic New",sans-serif;}
+  .back{color:var(--pink-deep);text-decoration:none;font-size:.82rem;letter-spacing:.08em;border:1px solid var(--pink);border-radius:999px;padding:6px 14px;}
+  main{max-width:760px;margin:0 auto;padding:34px 20px 70px;text-align:center;}
+  .en{font-size:.66rem;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;}
+  h1{font-size:1.7rem;font-weight:600;letter-spacing:.1em;margin:6px 0 4px;}
+  .lead{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+  .scratch-wrap{position:relative;width:min(88vw,400px);margin:0 auto;border-radius:4px;overflow:hidden;box-shadow:0 22px 44px rgba(46,42,44,.18);touch-action:none;}
+  .scratch-wrap img.base{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
+  .scratch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .7s ease;}
+  .scratch-wrap canvas.done{opacity:0;pointer-events:none;}
+  .note{font-size:.84rem;color:var(--muted);letter-spacing:.08em;margin-top:16px;min-height:1.6em;}
+  .btns{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:10px 22px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);background:transparent;font-size:.82rem;letter-spacing:.12em;cursor:pointer;font-family:inherit;text-decoration:none;}
+  .btn.ghost{border-color:var(--line);color:var(--muted);}
+  #scratchReset{display:none;}
+  footer{border-top:1px solid var(--line);padding:26px 20px 40px;text-align:center;color:var(--muted);font-size:.74rem;letter-spacing:.14em;}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-in">
+    <div class="logo">Miu Atelier<small>SHIRASE MIU</small></div>
+    <a class="back" href="index.html">← トップへ戻る</a>
+  </div>
+</header>
+<main>
+  <p class="en">Scratch Photo</p>
+  <h1 class="serif">スクラッチ写真</h1>
+  <p class="lead">毎月1枚の特別な写真。指でこすって、削ってみて。</p>
+  <div class="scratch-wrap" id="scratchWrap">
+    <img class="base" id="scratchBase" src="assets/scratch-2026-12.jpg" alt="今月のスクラッチ写真">
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+  <p class="note" id="scratchNote">こすると、下の写真が少しずつ見えてきます</p>
+  <div class="btns">
+    <button class="btn" id="scratchReset" type="button">もう一度こする</button>
+    <button class="btn ghost" id="scratchSound" type="button">音：オン</button>
+  </div>
+</main>
+<footer>© 2026 Miu Atelier — Shirase Miu</footer>
+<script>
+(function(){
+  var wrap = document.getElementById('scratchWrap');
+  if(!wrap) return;
+  var base = document.getElementById('scratchBase');
+  var cv = document.getElementById('scratchCanvas');
+  var note = document.getElementById('scratchNote');
+  var resetBtn = document.getElementById('scratchReset');
+  var ctx = cv.getContext('2d');
+
+  var nowD = new Date();
+  var ym = nowD.getFullYear() + '-' + ('0' + (nowD.getMonth()+1)).slice(-2);
+  var underSrc = 'assets/scratch-' + ym + '.jpg';
+  var topSrc = 'assets/scratch-top-' + ym + '.jpg';
+  if(base.getAttribute('src') !== underSrc){
+    var probe = new Image();
+    probe.onload = function(){ base.src = underSrc; };
+    probe.src = underSrc;
+  }
+
+  var topImg = new Image();
+  var topReady = false;
+  topImg.onload = function(){ topReady = true; drawCover(); };
+  topImg.onerror = function(){ topReady = false; drawCover(); };
+  topImg.src = topSrc;
+
+  function drawCover(){
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if(!w || !h) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    if(topReady){
+      var ir = topImg.naturalWidth / topImg.naturalHeight;
+      var r = w / h;
+      var dw, dh, dx, dy;
+      if(ir > r){ dh = h; dw = h * ir; dx = (w - dw) / 2; dy = 0; }
+      else { dw = w; dh = w / ir; dx = 0; dy = (h - dh) / 2; }
+      ctx.drawImage(topImg, dx, dy, dw, dh);
+      ctx.fillStyle = 'rgba(255,253,251,.18)';
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      var g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#f6d7e0'); g.addColorStop(.5, '#e297ae'); g.addColorStop(1, '#c2a164');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.92)';
+    ctx.textAlign = 'center';
+    ctx.font = '600 16px sans-serif';
+    ctx.fillText('こすってみて', w/2, h/2 - 6);
+    ctx.font = '10px sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    ctx.fillText('SCRATCH', w/2, h/2 + 16);
+    cv.classList.remove('done');
+    if(resetBtn) resetBtn.style.display = 'none';
+    if(note) note.textContent = 'こすると、下の写真が少しずつ見えてきます';
+  }
+
+  var actx = null, soundOn = true, lastTick = 0;
+  var soundBtn = document.getElementById('scratchSound');
+  if(soundBtn) soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '音：オン' : '音：オフ';
+  });
+  function ensureAudio(){
+    if(!actx){
+      try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+    }
+    if(actx && actx.state === 'suspended') actx.resume();
+  }
+  function scratchTick(){
+    if(!actx || !soundOn) return;
+    var nowT = performance.now();
+    if(nowT - lastTick < 55) return;
+    lastTick = nowT;
+    var dur = 0.05;
+    var buffer = actx.createBuffer(1, actx.sampleRate * dur, actx.sampleRate);
+    var ch = buffer.getChannelData(0);
+    for(var i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+    var src = actx.createBufferSource(); src.buffer = buffer;
+    var bp = actx.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = 1400 + Math.random() * 1800; bp.Q.value = 0.9;
+    var g = actx.createGain(); g.gain.value = 0.12;
+    src.connect(bp); bp.connect(g); g.connect(actx.destination);
+    src.start();
+  }
+  function revealChime(){
+    if(!actx || !soundOn) return;
+    var notes = [1318.5, 1568.0, 2093.0];
+    notes.forEach(function(f, i){
+      var t = actx.currentTime + i * 0.09;
+      var o = actx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      var g = actx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.14, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t); o.stop(t + 0.55);
+    });
+  }
+
+  var drawing = false, lastCheck = 0, revealed = false;
+  function pos(e){
+    var rect = cv.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+  function scratch(e){
+    var p = pos(e);
+    var w = wrap.clientWidth;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, Math.max(16, w * 0.055), 0, Math.PI * 2);
+    ctx.fill();
+    scratchTick();
+    var nowT = Date.now();
+    if(!revealed && nowT - lastCheck > 350){
+      lastCheck = nowT;
+      check();
+    }
+  }
+  function check(){
+    try{
+      var w = cv.width, h = cv.height;
+      var data = ctx.getImageData(0, 0, w, h).data;
+      var clear = 0, total = 0;
+      for(var i = 3; i < data.length; i += 160){
+        total++;
+        if(data[i] === 0) clear++;
+      }
+      if(total && clear / total > 0.68){
+        revealed = true;
+        cv.classList.add('done');
+        if(note) note.textContent = '今月の1枚、全部見えました';
+        if(resetBtn) resetBtn.style.display = 'inline-block';
+        revealChime();
+      }
+    }catch(e){}
+  }
+  cv.addEventListener('pointerdown', function(e){ ensureAudio(); drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+  cv.addEventListener('pointermove', function(e){ if(drawing) scratch(e); });
+  cv.addEventListener('pointerup', function(){ drawing = false; });
+  cv.addEventListener('pointercancel', function(){ drawing = false; });
+  if(resetBtn) resetBtn.addEventListener('click', function(){ revealed = false; drawCover(); });
+  if(base.complete) drawCover(); else base.addEventListener('load', drawCover);
+  window.addEventListener('resize', function(){ if(!revealed) drawCover(); });
+})();
+</script>
+</body>
+</html>
