@@ -141,6 +141,14 @@
     .reveal{opacity:1;transform:none;transition:none;}
     .teaser img{transition:none;}
   }
+
+  /* Scratch photo */
+  .scratch-wrap{position:relative;max-width:340px;margin:0 auto;border-radius:2px;overflow:hidden;box-shadow:0 18px 36px rgba(46,42,44,.14);touch-action:none;}
+  .scratch-wrap img.base{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
+  .scratch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .7s ease;}
+  .scratch-wrap canvas.done{opacity:0;pointer-events:none;}
+  .scratch-note{text-align:center;font-size:.8rem;color:var(--muted);letter-spacing:.1em;margin-top:12px;}
+  #scratchReset{display:none;margin:14px auto 0;}
 </style>
 </head>
 <body>
@@ -388,9 +396,25 @@
   <p class="lead" style="font-size:.78rem;color:var(--muted);margin-top:6px;">画像をタップすると大きく見られます。横にスライドもできます。</p>
 </section>
 
+
 <section>
   <div class="sec-head">
     <span class="no">06</span>
+    <h2 class="serif">スクラッチ写真</h2>
+    <span class="en">Scratch Photo</span>
+  </div>
+  <p class="lead">毎月1枚の特別な写真。指でこすって、削ってみて。</p>
+  <div class="scratch-wrap" id="scratchWrap">
+    <img class="base" id="scratchBase" src="assets/scratch-2026-12.jpg" alt="今月のスクラッチ写真">
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+  <p class="scratch-note" id="scratchNote">こすると、下の写真が少しずつ見えてきます</p>
+  <button class="btn ghost" id="scratchReset" type="button">もう一度こする</button>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="no">07</span>
     <h2 class="serif">For Creators</h2>
     <span class="en">How I Create</span>
   </div>
@@ -444,7 +468,7 @@
 
 <section>
   <div class="sec-head">
-    <span class="no">07</span>
+    <span class="no">08</span>
     <h2 class="serif">Shop</h2>
     <span class="en">Discord</span>
   </div>
@@ -457,7 +481,7 @@
 
 <section>
   <div class="sec-head">
-    <span class="no">08</span>
+    <span class="no">09</span>
     <h2 class="serif">Links</h2>
     <span class="en">Follow Me</span>
   </div>
@@ -470,7 +494,7 @@
 
 <section class="privacy">
   <div class="sec-head">
-    <span class="no">09</span>
+    <span class="no">10</span>
     <h2 class="serif">Privacy</h2>
     <span class="en">Privacy Policy</span>
   </div>
@@ -726,6 +750,111 @@
     if(Math.abs(dx) > 40){ showLb(idx + (dx < 0 ? 1 : -1)); }
     touchX = null;
   }, {passive:true});
+})();
+</script>
+
+<script>
+(function(){
+  var wrap = document.getElementById('scratchWrap');
+  if(!wrap) return;
+  var base = document.getElementById('scratchBase');
+  var cv = document.getElementById('scratchCanvas');
+  var note = document.getElementById('scratchNote');
+  var resetBtn = document.getElementById('scratchReset');
+  var ctx = cv.getContext('2d');
+
+  /* Monthly files: scratch-YYYY-MM.jpg (under) / scratch-top-YYYY-MM.jpg (over) */
+  var nowD = new Date();
+  var ym = nowD.getFullYear() + '-' + ('0' + (nowD.getMonth()+1)).slice(-2);
+  var underSrc = 'assets/scratch-' + ym + '.jpg';
+  var topSrc = 'assets/scratch-top-' + ym + '.jpg';
+  if(base.getAttribute('src') !== underSrc){
+    var probe = new Image();
+    probe.onload = function(){ base.src = underSrc; };
+    probe.src = underSrc;
+  }
+
+  var topImg = new Image();
+  var topReady = false;
+  topImg.onload = function(){ topReady = true; drawCover(); };
+  topImg.onerror = function(){ topReady = false; drawCover(); };
+  topImg.src = topSrc;
+
+  function drawCover(){
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if(!w || !h) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    if(topReady){
+      var ir = topImg.naturalWidth / topImg.naturalHeight;
+      var r = w / h;
+      var dw, dh, dx, dy;
+      if(ir > r){ dh = h; dw = h * ir; dx = (w - dw) / 2; dy = 0; }
+      else { dw = w; dh = w / ir; dx = 0; dy = (h - dh) / 2; }
+      ctx.drawImage(topImg, dx, dy, dw, dh);
+      ctx.fillStyle = 'rgba(255,253,251,.18)';
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      var g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#f6d7e0'); g.addColorStop(.5, '#e297ae'); g.addColorStop(1, '#c2a164');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.92)';
+    ctx.textAlign = 'center';
+    ctx.font = '600 15px sans-serif';
+    ctx.fillText('こすってみて', w/2, h/2 - 6);
+    ctx.font = '10px sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    ctx.fillText('SCRATCH', w/2, h/2 + 16);
+    cv.classList.remove('done');
+    if(resetBtn) resetBtn.style.display = 'none';
+    if(note) note.textContent = 'こすると、下の写真が少しずつ見えてきます';
+  }
+
+  var drawing = false, lastCheck = 0, revealed = false;
+  function pos(e){
+    var rect = cv.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+  function scratch(e){
+    var p = pos(e);
+    var w = wrap.clientWidth;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, Math.max(22, w * 0.075), 0, Math.PI * 2);
+    ctx.fill();
+    var nowT = Date.now();
+    if(!revealed && nowT - lastCheck > 350){
+      lastCheck = nowT;
+      check();
+    }
+  }
+  function check(){
+    try{
+      var w = cv.width, h = cv.height;
+      var data = ctx.getImageData(0, 0, w, h).data;
+      var clear = 0, total = 0;
+      for(var i = 3; i < data.length; i += 160){
+        total++;
+        if(data[i] === 0) clear++;
+      }
+      if(total && clear / total > 0.45){
+        revealed = true;
+        cv.classList.add('done');
+        if(note) note.textContent = '今月の1枚、全部見えました';
+        if(resetBtn) resetBtn.style.display = 'block';
+      }
+    }catch(e){}
+  }
+  cv.addEventListener('pointerdown', function(e){ drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+  cv.addEventListener('pointermove', function(e){ if(drawing) scratch(e); });
+  cv.addEventListener('pointerup', function(){ drawing = false; });
+  cv.addEventListener('pointercancel', function(){ drawing = false; });
+  if(resetBtn) resetBtn.addEventListener('click', function(){ revealed = false; drawCover(); });
+  if(base.complete) drawCover(); else base.addEventListener('load', drawCover);
+  window.addEventListener('resize', function(){ if(!revealed) drawCover(); });
 })();
 </script>
 </body>
