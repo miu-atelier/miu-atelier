@@ -62,6 +62,21 @@
 </main>
 <footer>© 2026 Miu Atelier — Shirase Miu</footer>
 <script>
+/* Scratch open counter (Abacus): once per session, owner excluded */
+(function(){
+  try{
+    if(new URLSearchParams(location.search).get('owner')==='1'){
+      localStorage.setItem('miu_owner','1');
+    }
+    if(localStorage.getItem('miu_owner')==='1'){ return; }
+    if(!sessionStorage.getItem('miu_scratch_counted')){
+      sessionStorage.setItem('miu_scratch_counted','1');
+      fetch('https://abacus.jasoncameron.dev/hit/miu-atelier-site/scratch-opens').catch(function(){});
+    }
+  }catch(e){}
+})();
+</script>
+<script>
 (function(){
   var wrap = document.getElementById('scratchWrap');
   if(!wrap) return;
