@@ -191,7 +191,7 @@
   いつか、みんなに見てもらえる下着を作れるようになることです。<br>
   有名なセットをお手本に、試作のつもりで日々いろいろ作っています。いつかカタログみたいな1冊にまとめられたらいいなと思っています。</p>
   <p id="visitorLine"></p>
-  <div class="heart-wrap"><button id="heartBtn" type="button">♡ みうにハートを送る</button></div>
+  <div class="heart-wrap"><button id="heartBtn" type="button">♡ みうにハートを送る</button><p id="heartCount" style="margin-top:8px;font-size:.8rem;color:var(--muted);"></p></div>
 </section>
 
 <section>
@@ -686,17 +686,33 @@
     }
   }
 
-  /* Heart button (D3) */
+  /* Heart button (D3) + heart counter (Abacus) */
   var heart = document.getElementById('heartBtn');
   if(heart){
     var sent = false;
-    try{ sent = localStorage.getItem('miu_heart') === '1'; }catch(e){}
+    var isOwnerH = false;
+    try{ sent = localStorage.getItem('miu_heart') === '1'; isOwnerH = localStorage.getItem('miu_owner') === '1'; }catch(e){}
+    var hline = document.getElementById('heartCount');
+    function paintCount(v){ if(hline && typeof v === 'number' && v > 0){ hline.textContent = 'これまで ' + v.toLocaleString() + ' 個のハートが届いています'; } }
     function paint(){ heart.textContent = sent ? '♥ ありがとう、届いたよ' : '♡ みうにハートを送る'; heart.classList.toggle('sent', sent); }
     paint();
+    if(!isOwnerH){
+      fetch('https://abacus.jasoncameron.dev/get/miu-atelier-site/hearts')
+        .then(function(res){ return res.json(); })
+        .then(function(d){ if(d){ paintCount(d.value); } })
+        .catch(function(){});
+    }
     heart.addEventListener('click', function(){
+      var wasSent = sent;
       sent = !sent;
       try{ localStorage.setItem('miu_heart', sent ? '1' : '0'); }catch(e){}
       paint();
+      if(sent && !wasSent && !isOwnerH){
+        fetch('https://abacus.jasoncameron.dev/hit/miu-atelier-site/hearts')
+          .then(function(res){ return res.json(); })
+          .then(function(d){ if(d){ paintCount(d.value); } })
+          .catch(function(){});
+      }
     });
   }
 
