@@ -73,6 +73,14 @@
       sessionStorage.setItem('miu_scratch_counted','1');
       fetch('https://abacus.jasoncameron.dev/hit/miu-atelier-site/scratch-opens').catch(function(){});
     }
+    /* entry source (added 2026-12-22): direct arrivals with ?src= share the index entry keys */
+    if(!sessionStorage.getItem('miu_entry_counted')){
+      var srcParam = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9\-_]/g,'').slice(0,24);
+      if(srcParam){
+        sessionStorage.setItem('miu_entry_counted','1');
+        fetch('https://abacus.jasoncameron.dev/hit/miu-atelier-site/entry-' + srcParam).catch(function(){});
+      }
+    }
   }catch(e){}
 })();
 </script>
