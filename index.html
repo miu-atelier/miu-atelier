@@ -171,7 +171,7 @@
 
 <header class="hero" id="top">
   <div class="brand">Miu&nbsp;Atelier</div>
-  <img id="heroImg" src="assets/hero.jpg" alt="白瀬みう 代表写真">
+  <img id="heroImg" src="assets/hero.jpg" alt="白瀬みう 代表写真" fetchpriority="high">
   <h1 class="serif">白瀬みう</h1>
   <div class="rule"></div>
   <p class="tag serif" id="heroGreeting">日常の、少し特別な瞬間。</p>
@@ -206,7 +206,7 @@
       <button class="btn" id="fortuneBtn" type="button">今日の運勢を見る</button>
     </div>
     <div id="fortuneAfter" style="display:none;">
-      <img id="fortuneImg" src="assets/gallery1.webp" alt="今日のみう">
+      <img id="fortuneImg" src="assets/gallery1.webp" alt="今日のみう" loading="lazy" decoding="async">
       <div class="fortune-result serif" id="fortuneRank"></div>
       <p class="fortune-msg" id="fortuneMsg"></p>
       <p class="fortune-item" id="fortuneItem"></p>
@@ -224,7 +224,7 @@
     <span class="en">Monthly Wallpaper</span>
   </div>
   <p class="lead" id="wallpaperLead">毎月1枚、スマホ用の壁紙を配っています。12月は雪の日のカフェで。</p>
-  <figure><img id="wallpaperImg" src="assets/wallpaper-2026-12.webp" alt="白瀬みう 今月の壁紙" style="max-width:320px;width:100%;border-radius:8px;"></figure>
+  <figure><img id="wallpaperImg" src="assets/wallpaper-2026-12-preview.webp" alt="白瀬みう 今月の壁紙" loading="lazy" decoding="async" style="max-width:320px;width:100%;border-radius:8px;"></figure>
   <p><a class="btn" id="wallpaperDl" href="assets/wallpaper-2026-12.webp" download>今月の壁紙をダウンロード</a></p>
 </section>
 
@@ -241,7 +241,7 @@
     <h3>試作カタログ、1月7日に出ます</h3>
     <p>夢だった「見てもらえる下着」を目指して、試作のつもりで作ってきた記録を、カタログみたいな1冊にまとめています。1月7日にnoteで公開予定です。</p>
     <div class="teaser" id="teaserBox" role="button" aria-label="試作カタログのプレビュー">
-      <img src="assets/gallery2.webp" alt="試作カタログ プレビュー">
+      <img src="assets/gallery2.webp" alt="試作カタログ プレビュー" loading="lazy" decoding="async">
       <div class="tlabel">中身は1月7日まで秘密。タップで少しだけ</div>
     </div>
     <div class="countdown" id="countdown"></div>
@@ -389,9 +389,9 @@
     <span class="en">Selected Works</span>
   </div>
   <div class="gallery">
-    <figure><img src="assets/gallery1.webp" alt="白瀬みう ギャラリー1"><figcaption>ROOM</figcaption></figure>
-    <figure><img src="assets/gallery2.webp" alt="白瀬みう ギャラリー2"><figcaption>NIGHT</figcaption></figure>
-    <figure><img src="assets/gallery3.webp" alt="白瀬みう ギャラリー3"><figcaption>DAILY</figcaption></figure>
+    <figure><img src="assets/gallery1.webp" alt="白瀬みう ギャラリー1" loading="lazy" decoding="async"><figcaption>ROOM</figcaption></figure>
+    <figure><img src="assets/gallery2.webp" alt="白瀬みう ギャラリー2" loading="lazy" decoding="async"><figcaption>NIGHT</figcaption></figure>
+    <figure><img src="assets/gallery3.webp" alt="白瀬みう ギャラリー3" loading="lazy" decoding="async"><figcaption>DAILY</figcaption></figure>
     <a class="more-card" href="https://note.com/miu_atelier"><span>続きは写真集で</span><span style="font-size:.72rem;color:var(--muted);letter-spacing:.2em;">NOTE →</span></a>
   </div>
   <p class="lead" style="font-size:.78rem;color:var(--muted);margin-top:6px;">画像をタップすると大きく見られます。横にスライドもできます。</p>
@@ -752,22 +752,30 @@
     });
   }
 
-  /* Wallpaper auto month (D2) */
+  /* Wallpaper auto month (D2) — light preview for display, original for download (2026-12-22) */
   var wimg = document.getElementById('wallpaperImg');
   if(wimg){
     var nowD = new Date();
     var ym = nowD.getFullYear() + '-' + ('0' + (nowD.getMonth()+1)).slice(-2);
-    var src = 'assets/wallpaper-' + ym + '.webp';
-    if(wimg.getAttribute('src') !== src){
-      var probe = new Image();
-      probe.onload = function(){
-        wimg.src = src;
+    var origSrc = 'assets/wallpaper-' + ym + '.webp';
+    var prevSrc = 'assets/wallpaper-' + ym + '-preview.webp';
+    var curSrc = wimg.getAttribute('src');
+    if(curSrc !== prevSrc && curSrc !== origSrc){
+      var applyWp = function(displaySrc){
+        wimg.src = displaySrc;
         var lead = document.getElementById('wallpaperLead');
         if(lead){ lead.textContent = '毎月1枚、スマホ用の壁紙を配っています。今月分はこちら。'; }
         var dl = document.getElementById('wallpaperDl');
-        if(dl){ dl.href = src; }
+        if(dl){ dl.href = origSrc; }
       };
-      probe.src = src;
+      var probeP = new Image();
+      probeP.onload = function(){ applyWp(prevSrc); };
+      probeP.onerror = function(){
+        var probeO = new Image();
+        probeO.onload = function(){ applyWp(origSrc); };
+        probeO.src = origSrc;
+      };
+      probeP.src = prevSrc;
     }
   }
 
@@ -949,6 +957,55 @@
   if(resetBtn) resetBtn.addEventListener('click', function(){ revealed = false; drawCover(); });
   if(base.complete) drawCover(); else base.addEventListener('load', drawCover);
   window.addEventListener('resize', function(){ if(!revealed) drawCover(); });
+})();
+</script>
+
+<script>
+/* Analytics events (Abacus, added 2026-12-22): entry / click-note-* / wallpaper-download.
+   Aggregate counts only, no personal data. Owner (?owner=1) excluded.
+   Existing keys visits / hearts / scratch-opens are untouched. */
+(function(){
+  var NS = 'https://abacus.jasoncameron.dev/hit/miu-atelier-site/';
+  function isOwner(){ try{ return localStorage.getItem('miu_owner') === '1'; }catch(e){ return false; } }
+  function hit(key){ try{ fetch(NS + key, {keepalive:true}).catch(function(){}); }catch(e){} }
+  function bucket(raw){
+    if(!raw) return '';
+    return String(raw).toLowerCase().replace(/[^a-z0-9\-_]/g,'').slice(0,24);
+  }
+  /* entry: once per session, with source (?src= / ?utm_source=, else referrer bucket) */
+  try{
+    if(!isOwner() && !sessionStorage.getItem('miu_entry_counted')){
+      sessionStorage.setItem('miu_entry_counted','1');
+      var qs = new URLSearchParams(location.search);
+      var src = bucket(qs.get('src') || qs.get('utm_source') || '');
+      if(!src){
+        var ref = document.referrer || '';
+        if(!ref) src = 'direct';
+        else if(ref.indexOf('x.com') > -1 || ref.indexOf('t.co') > -1 || ref.indexOf('twitter.com') > -1) src = 'x';
+        else if(ref.indexOf('note.com') > -1) src = 'note';
+        else if(ref.indexOf('instagram.com') > -1) src = 'ig';
+        else if(ref.indexOf('threads.') > -1) src = 'threads';
+        else if(ref.indexOf('tiktok.com') > -1) src = 'tiktok';
+        else if(ref.indexOf('google.') > -1 || ref.indexOf('yahoo.') > -1 || ref.indexOf('bing.com') > -1 || ref.indexOf('duckduckgo.com') > -1) src = 'search';
+        else src = 'other';
+      }
+      hit('entry-' + src);
+    }
+  }catch(e){}
+  /* clicks: which note card was pressed / wallpaper download */
+  document.addEventListener('click', function(e){
+    if(isOwner()) return;
+    var t = e.target;
+    var a = (t && t.closest) ? t.closest('a') : null;
+    if(!a) return;
+    if(a.id === 'wallpaperDl'){ hit('wallpaper-download'); return; }
+    var href = a.href || '';
+    if(href.indexOf('note.com/miu_atelier') > -1){
+      var m = href.match(/note\.com\/miu_atelier\/([nm])\/([a-z0-9]+)/);
+      if(m){ hit('click-note-' + m[1] + m[2]); }
+      else { hit('click-note-top'); }
+    }
+  }, true);
 })();
 </script>
 </body>
