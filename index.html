@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fffdfb">
+<meta name="theme-color" content="#FAF7F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22.5' fill='%23FAF7F3' stroke='%23B7A17C'/%3E%3Ctext x='24' y='30.5' text-anchor='middle' font-family='serif' font-size='16' fill='%23AD788A'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
 <title>Miu Atelier | 白瀬みう 公式サイト</title>
 <meta name="description" content="AIバーチャルモデル・白瀬みうの公式サイト。写真集（Photo Book）と、クリエイター向け「作り方」記事への入口をまとめています。">
 <meta property="og:type" content="website">
@@ -36,31 +38,37 @@
   window.MIU_FEATURES = { vote: true, passport: true, room: true };
 </script>
 <style>
+  @font-face{font-family:"Cormorant Garamond";src:url("assets/cormorant-garamond-500.woff2") format("woff2");font-weight:500;font-display:swap;}
   :root{
-    --bg:#fffdfb; --ink:#2e2a2c; --muted:#97908d; --line:#e9e0da;
-    --gold:#c2a164; --pink:#e297ae; --pink-deep:#cf7d97; --pink-soft:#fdf3f6;
+    --bg:#FAF7F3; --ink:#393034; --muted:#8d7f85; --line:#E3D9D2;
+    --gold:#B7A17C; --pink:#AD788A; --pink-deep:#96657A; --pink-soft:#F9F1F3;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;-webkit-font-smoothing:antialiased;}
-  .serif{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;}
+  .serif{font-family:"Cormorant Garamond","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;}
+  .latin{font-family:"Cormorant Garamond","Hiragino Mincho ProN","Yu Mincho",serif;}
   a{color:inherit;}
 
   /* Hero */
-  .hero{text-align:center;padding:64px 24px 56px;}
-  .hero .brand{font-size:.78rem;letter-spacing:.55em;color:var(--gold);text-transform:uppercase;margin-bottom:26px;}
-  .hero img{width:min(80vw,330px);aspect-ratio:3/4;object-fit:cover;border-radius:2px;box-shadow:0 24px 48px rgba(46,42,44,.14);}
-  .hero h1{font-size:2.5rem;font-weight:500;letter-spacing:.28em;margin-top:36px;padding-left:.28em;}
+  .hero{text-align:center;padding:72px 20px 64px;}
+  .hero .ma-mark{width:44px;height:44px;margin-bottom:18px;}
+  .hero .brand{font-family:"Cormorant Garamond","Hiragino Mincho ProN",serif;font-size:.95rem;letter-spacing:.55em;color:var(--gold);text-transform:uppercase;margin-bottom:26px;}
+  .hero img{width:min(94vw,600px);aspect-ratio:3/4;object-fit:cover;border-radius:2px;border:1px solid var(--line);box-shadow:0 22px 44px rgba(57,48,52,.13);}
+  .hero h1{font-size:2.6rem;font-weight:500;letter-spacing:.28em;margin-top:38px;padding-left:.28em;}
   .hero .rule{width:56px;height:1px;background:var(--gold);margin:22px auto;}
-  .hero .tag{font-size:1rem;letter-spacing:.12em;color:#57504f;}
+  .hero .tag{font-size:1rem;letter-spacing:.12em;color:#5d5157;}
   .hero .ai-note{margin-top:16px;font-size:.72rem;letter-spacing:.08em;color:var(--muted);}
 
   /* Sections */
-  section{max-width:700px;margin:0 auto;padding:54px 24px 10px;}
+  section{max-width:700px;margin:0 auto;padding:52px 24px 10px;}
+  section.major{padding-top:88px;}
+  section.gimmick,section[data-feature]{background:var(--pink-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-bottom:38px;margin-top:30px;}
+  section.creators{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-bottom:38px;}
   .sec-head{text-align:center;margin-bottom:30px;}
-  .sec-head .no{font-size:.72rem;letter-spacing:.45em;color:var(--pink-deep);display:block;margin-bottom:8px;}
+  .sec-head .no{font-family:"Cormorant Garamond",serif;font-size:.85rem;letter-spacing:.45em;color:var(--pink);display:block;margin-bottom:8px;}
   .sec-head h2{font-size:1.45rem;font-weight:500;letter-spacing:.22em;padding-left:.22em;}
-  .sec-head .en{font-size:.7rem;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;display:block;margin-top:6px;}
-  .lead{text-align:center;font-size:.93rem;color:#57504f;margin-bottom:24px;}
+  .sec-head .en{font-family:"Cormorant Garamond",serif;font-size:.82rem;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;display:block;margin-top:6px;}
+  .lead{text-align:center;font-size:.93rem;color:#5d5157;margin-bottom:24px;}
 
   /* About */
   .about p{text-align:center;font-size:.97rem;}
@@ -68,14 +76,14 @@
   /* Cards */
   .card{border-top:1px solid var(--line);padding:26px 4px 24px;display:block;}
   .card:last-of-type{border-bottom:1px solid var(--line);}
-  .card .vol{font-size:.7rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;}
+  .card .vol{font-family:"Cormorant Garamond",serif;font-size:.82rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;}
   .card h3{font-size:1.12rem;font-weight:600;margin:6px 0 6px;letter-spacing:.04em;}
-  .card p{font-size:.9rem;color:#57504f;}
+  .card p{font-size:.9rem;color:#5d5157;}
   .card .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:10px;}
-  .price{font-size:1rem;letter-spacing:.05em;}
+  .price{font-size:1.05rem;letter-spacing:.05em;}
   .price small{font-size:.72rem;color:var(--muted);}
-  .btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;padding:10px 28px;border-radius:999px;font-size:.88rem;font-weight:600;letter-spacing:.08em;box-shadow:0 8px 20px rgba(226,151,174,.35);}
-  .btn.ghost{background:#fff;color:var(--pink-deep);border:1px solid var(--pink);box-shadow:none;}
+  .btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;padding:10px 28px;border-radius:6px;border:1px solid var(--pink);font-size:.88rem;font-weight:600;letter-spacing:.08em;}
+  .btn.ghost{background:#fff;color:var(--pink-deep);border:1px solid var(--pink);}
 
   /* Gallery */
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
@@ -85,7 +93,7 @@
 
   /* Links */
   .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
-  .links a{background:#fff;border:1px solid var(--pink);color:var(--pink-deep);text-decoration:none;padding:10px 30px;border-radius:999px;font-size:.9rem;font-weight:600;letter-spacing:.1em;}
+  .links a{background:#fff;border:1px solid var(--pink);color:var(--pink-deep);text-decoration:none;padding:10px 30px;border-radius:6px;font-size:.9rem;font-weight:600;letter-spacing:.1em;}
 
   /* Fortune */
   .fortune-box{text-align:center;border:1px solid var(--line);background:var(--pink-soft);border-radius:4px;padding:28px 20px;}
@@ -101,10 +109,12 @@
   html{scroll-behavior:smooth;}
   body{padding-top:54px;}
   #progressBar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));z-index:120;}
-  .site-header{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(255,253,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:110;display:flex;align-items:center;justify-content:space-between;padding:0 16px;}
-  .site-header .hbrand{font-size:.72rem;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;text-decoration:none;}
-  #menuBtn{background:none;border:1px solid var(--pink);color:var(--pink-deep);border-radius:999px;padding:7px 18px;font-size:.8rem;font-weight:600;letter-spacing:.15em;cursor:pointer;font-family:inherit;}
-  #navPanel{position:fixed;top:54px;left:0;right:0;background:rgba(255,253,251,.98);border-bottom:1px solid var(--line);z-index:109;padding:10px 20px 16px;display:none;box-shadow:0 18px 30px rgba(46,42,44,.08);}
+  .site-header{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(250,247,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:110;display:flex;align-items:center;justify-content:space-between;padding:0 16px;}
+  .site-header .hbrand{font-family:"Cormorant Garamond",serif;font-size:.88rem;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;}
+  .site-header .hbrand .ma-mark{width:27px;height:27px;}
+  .ma-mark{display:inline-block;vertical-align:middle;}
+  #menuBtn{background:none;border:1px solid var(--pink);color:var(--pink-deep);border-radius:6px;padding:7px 18px;font-size:.8rem;font-weight:600;letter-spacing:.15em;cursor:pointer;font-family:inherit;}
+  #navPanel{position:fixed;top:54px;left:0;right:0;background:rgba(250,247,243,.98);border-bottom:1px solid var(--line);z-index:109;padding:10px 20px 16px;display:none;box-shadow:0 18px 30px rgba(57,48,52,.08);}
   #navPanel.open{display:block;}
   #navPanel a{display:flex;justify-content:space-between;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:.95rem;letter-spacing:.08em;}
   #navPanel a:last-child{border-bottom:none;}
@@ -115,7 +125,7 @@
   .reveal.in{opacity:1;transform:none;}
   .sec-head .no{transition:color .4s ease,transform .4s ease;}
   section.current .sec-head .no{color:var(--gold);transform:scale(1.25);}
-  #toTop{position:fixed;right:16px;bottom:20px;z-index:105;width:46px;height:46px;border-radius:50%;border:1px solid var(--pink);background:#fff;color:var(--pink-deep);font-size:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(46,42,44,.14);opacity:0;pointer-events:none;transition:opacity .3s ease;font-family:inherit;}
+  #toTop{position:fixed;right:16px;bottom:20px;z-index:105;width:46px;height:46px;border-radius:8px;border:1px solid var(--pink);background:#fff;color:var(--pink-deep);font-size:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(57,48,52,.14);opacity:0;pointer-events:none;transition:opacity .3s ease;font-family:inherit;}
   #toTop.show{opacity:1;pointer-events:auto;}
   .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch;}
   .gallery figure{flex:0 0 72%;scroll-snap-align:center;}
@@ -127,10 +137,10 @@
   .teaser .tlabel{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 12px;background:linear-gradient(transparent,rgba(46,42,44,.55));color:#fff;font-size:.8rem;letter-spacing:.12em;text-align:center;}
   .countdown{margin-top:12px;text-align:center;font-size:.9rem;color:var(--pink-deep);letter-spacing:.15em;}
   .countdown b{font-size:1.25rem;letter-spacing:.1em;}
-  .badge-new{display:inline-block;background:var(--pink);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.2em;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;}
+  .badge-new{display:inline-block;background:none;color:var(--pink);font-family:"Cormorant Garamond",serif;font-size:.78rem;font-weight:600;letter-spacing:.28em;padding:0;margin-left:10px;vertical-align:middle;}
   #visitorLine{text-align:center;font-size:.8rem;color:var(--muted);letter-spacing:.12em;margin-top:14px;}
   .heart-wrap{text-align:center;margin-top:16px;}
-  #heartBtn{background:#fff;border:1px solid var(--pink);color:var(--pink-deep);border-radius:999px;padding:9px 26px;font-size:.88rem;cursor:pointer;font-family:inherit;letter-spacing:.08em;}
+  #heartBtn{background:#fff;border:1px solid var(--pink);color:var(--pink-deep);border-radius:6px;padding:9px 26px;font-size:.88rem;cursor:pointer;font-family:inherit;letter-spacing:.08em;}
   #heartBtn.sent{background:var(--pink);color:#fff;}
   #lightbox{position:fixed;inset:0;background:rgba(30,26,28,.94);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;}
   #lightbox.open{display:flex;}
@@ -160,15 +170,20 @@
   .stamp{width:38px;height:38px;border-radius:50%;border:1.5px dashed var(--pink);color:var(--pink-deep);display:flex;align-items:center;justify-content:center;font-size:.85rem;background:#fff;}
   .stamp.on{border-style:solid;background:var(--pink);color:#fff;font-weight:700;}
   .pass-msg{text-align:center;font-size:.9rem;color:#57504f;}
-  .room-wrap{position:relative;max-width:430px;margin:0 auto;border-radius:4px;overflow:hidden;box-shadow:0 18px 36px rgba(46,42,44,.14);line-height:0;}
+  .room-wrap{position:relative;max-width:430px;margin:0 auto;border-radius:4px;overflow:hidden;box-shadow:0 18px 36px rgba(57,48,52,.14);line-height:0;}
   .room-wrap img{width:100%;display:block;}
   .room-spot{position:absolute;background:rgba(255,255,255,0);border:none;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;}
-  .room-spot .dot{position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;background:rgba(226,151,174,.92);color:#fff;font-size:.78rem;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(46,42,44,.25);}
+  .room-spot .dot{position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;background:rgba(173,120,138,.92);color:#fff;font-size:.78rem;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(57,48,52,.25);}
   .room-spot.found .dot{background:var(--gold);}
   .room-msg{max-width:430px;margin:14px auto 0;text-align:center;font-size:.92rem;color:#57504f;min-height:3.6em;}
   .room-count{text-align:center;font-size:.8rem;color:var(--muted);letter-spacing:.12em;margin-top:4px;}
+  /* Gallery feature photo (editorial pause) */
+  .feature-photo{margin:64px auto 10px;max-width:520px;}
+  .feature-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:2px;border:1px solid var(--line);}
+  .feature-photo figcaption{text-align:center;font-family:"Cormorant Garamond",serif;font-size:.8rem;color:var(--muted);letter-spacing:.3em;margin-top:12px;text-transform:uppercase;}
+
   /* Scratch photo */
-  .scratch-wrap{position:relative;max-width:300px;margin:0 auto;border-radius:2px;overflow:hidden;box-shadow:0 18px 36px rgba(46,42,44,.14);touch-action:none;}
+  .scratch-wrap{position:relative;max-width:300px;margin:0 auto;border-radius:2px;overflow:hidden;box-shadow:0 18px 36px rgba(57,48,52,.14);touch-action:none;}
   .scratch-wrap img.base{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
   .scratch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .7s ease;}
   .scratch-wrap canvas.done{opacity:0;pointer-events:none;}
@@ -180,7 +195,7 @@
 <body>
 <div id="progressBar"></div>
 <header class="site-header">
-  <a class="hbrand" href="#top">Miu&nbsp;Atelier</a>
+  <a class="hbrand" href="#top"><svg class="ma-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="#B7A17C" stroke-width="1"/><text x="24.8" y="29.5" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="14" letter-spacing="1.5" fill="#B7A17C">MA</text></svg>Miu&nbsp;Atelier</a>
   <button id="menuBtn" type="button" aria-label="メニュー">MENU</button>
 </header>
 <nav id="navPanel" aria-label="セクション一覧"></nav>
@@ -195,6 +210,7 @@
 
 
 <header class="hero" id="top">
+  <svg class="ma-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="#B7A17C" stroke-width="1"/><text x="24.8" y="29.5" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="14" letter-spacing="1.5" fill="#B7A17C">MA</text></svg>
   <div class="brand">Miu&nbsp;Atelier</div>
   <img id="heroImg" src="assets/hero.jpg" alt="白瀬みう 代表写真" fetchpriority="high">
   <h1 class="serif">白瀬みう</h1>
@@ -219,7 +235,7 @@
   <div class="heart-wrap"><button id="heartBtn" type="button">♡ みうにハートを送る</button><p id="heartCount" style="margin-top:8px;font-size:.8rem;color:var(--muted);"></p></div>
 </section>
 
-<section>
+<section class="gimmick">
   <div class="sec-head">
     <span class="no">02</span>
     <h2 class="serif">今日のみう</h2>
@@ -308,7 +324,7 @@
   <p><a class="btn" id="wallpaperDl" href="assets/wallpaper-2026-12.webp" download>今月の壁紙をダウンロード</a></p>
 </section>
 
-<section>
+<section class="major">
   <div class="sec-head">
     <span class="no">07</span>
     <h2 class="serif">Photo Book</h2>
@@ -462,7 +478,7 @@
   <p class="lead" style="font-size:.78rem;color:var(--muted);margin-top:14px;">※購入手続きはnoteで行います</p>
 </section>
 
-<section>
+<section class="major">
   <div class="sec-head">
     <span class="no">08</span>
     <h2 class="serif">Gallery</h2>
@@ -475,6 +491,10 @@
     <a class="more-card" href="https://note.com/miu_atelier"><span>続きは写真集で</span><span style="font-size:.72rem;color:var(--muted);letter-spacing:.2em;">NOTE →</span></a>
   </div>
   <p class="lead" style="font-size:.78rem;color:var(--muted);margin-top:6px;">画像をタップすると大きく見られます。横にスライドもできます。</p>
+  <figure class="feature-photo">
+    <img src="assets/gallery3.webp" alt="白瀬みう 大きな写真" loading="lazy" decoding="async">
+    <figcaption>Daily</figcaption>
+  </figure>
 </section>
 
 
@@ -488,7 +508,7 @@
   <p style="text-align:center"><a class="btn" href="scratch.html">スクラッチ写真のページへ</a></p>
 </section>
 
-<section>
+<section class="creators major">
   <div class="sec-head">
     <span class="no">10</span>
     <h2 class="serif">For Creators</h2>
@@ -614,6 +634,7 @@
 </section>
 
 <footer>
+  <svg class="ma-mark" style="width:38px;height:38px;margin-bottom:10px;" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="#B7A17C" stroke-width="1"/><text x="24.8" y="29.5" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="14" letter-spacing="1.5" fill="#B7A17C">MA</text></svg>
   <span class="fbrand">MIU ATELIER</span>
   © Miu Atelier — 白瀬みう
 </footer>
@@ -934,7 +955,7 @@
       ctx.fillRect(0, 0, w, h);
     } else {
       var g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, '#f6d7e0'); g.addColorStop(.5, '#e297ae'); g.addColorStop(1, '#c2a164');
+      g.addColorStop(0, '#f3dde3'); g.addColorStop(.5, '#AD788A'); g.addColorStop(1, '#B7A17C');
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     }
     ctx.fillStyle = 'rgba(255,255,255,.92)';
